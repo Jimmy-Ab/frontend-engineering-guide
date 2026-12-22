@@ -14,13 +14,17 @@ Each skill is a self-contained folder. Copy the ones you need into your agent's 
 git clone --depth 1 <repository-url> /tmp/frontend-engineering-guide
 cd your-project
 
-# Codex, Antigravity, Cursor
-mkdir -p .agents/skills
-cp -R /tmp/frontend-engineering-guide/skills/{frontend-engineering,feature-completeness,frontend-accessibility} .agents/skills/
+# Pick the skills directory for your agent:
+#   Codex, Antigravity, Cursor: .agents/skills
+#   Claude Code:                .claude/skills
+SKILLS_DIR=.agents/skills
+mkdir -p "$SKILLS_DIR"
 
-# Claude Code
-mkdir -p .claude/skills
-cp -R /tmp/frontend-engineering-guide/skills/{frontend-engineering,feature-completeness,frontend-accessibility} .claude/skills/
+# Selected skills (each skill works on its own)
+cp -R /tmp/frontend-engineering-guide/skills/{frontend-engineering,feature-completeness,frontend-accessibility} "$SKILLS_DIR"/
+
+# Or every skill
+cp -R /tmp/frontend-engineering-guide/skills/* "$SKILLS_DIR"/
 ```
 
 Then merge [`templates/agent-instructions/AGENTS.md`](../../templates/agent-instructions/AGENTS.md) into your project's `AGENTS.md`. See the [integration overview](../agent-integrations/overview.md) for each agent's details and current test status.

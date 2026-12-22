@@ -39,7 +39,7 @@ Descriptions are in the [skill catalog](docs/SKILL_CATALOG.md). Agents activate 
 
 | Agent | Skills directory | Status |
 |---|---|---|
-| Claude Code | `.claude/skills/` | Paths verified against docs; not yet tested |
+| Claude Code | `.claude/skills/` | Tested with 2.1.339 (headless); see [test record](docs/agent-integrations/claude-code-test-report.md) |
 | Codex | `.agents/skills/` | Paths verified against docs; not yet tested |
 | Antigravity | `.agents/skills/` | Paths verified against docs; not yet tested |
 | Cursor | `.agents/skills/`, `.cursor/skills/` | Paths verified against docs; not yet tested |

@@ -14,6 +14,7 @@
 
 ### Integrations
 
+- Tested the Claude Code integration with Claude Code 2.1.339 (headless): discovery, automatic and manual activation, non-activation for unrelated tasks, reference loading, and `CLAUDE.md`/`AGENTS.md` loading. Added a test record, an install-all command, and corrected limitations (listing budget, one skill per task, `/reload-skills`).
 - Verified discovery paths for Claude Code, Codex, Antigravity, and Cursor against official documentation and added a compatibility table that separates "paths verified" from "tested".
 - Claude Code adapter now imports `AGENTS.md` with `@AGENTS.md`; Claude Code ignores `AGENTS.md` when a `CLAUDE.md` exists.
 - Removed the redundant Antigravity `GEMINI.md` and Codex `AGENTS.md` copies; added one consuming-project template at `templates/agent-instructions/AGENTS.md`.

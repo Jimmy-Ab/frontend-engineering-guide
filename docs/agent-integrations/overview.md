@@ -8,7 +8,7 @@ The canonical skills live in [`skills/`](../../skills). Integrations explain whe
 
 | Agent | Project skills directory | Reads `AGENTS.md` | Paths verified | Tested |
 |---|---|---|---|---|
-| [Claude Code](../../integrations/claude-code/README.md) | `.claude/skills/` | Only without a `CLAUDE.md`, or via `@AGENTS.md` import | 2026-12-22 | Not yet |
+| [Claude Code](../../integrations/claude-code/README.md) | `.claude/skills/` | Only without a `CLAUDE.md`, or via `@AGENTS.md` import | 2026-12-22 | Yes: 2.1.339, headless mode ([record](claude-code-test-report.md)) |
 | [Codex](../../integrations/codex/README.md) | `.agents/skills/` | Yes | 2026-12-22 | Not yet |
 | [Antigravity](../../integrations/antigravity/README.md) | `.agents/skills/` | Yes | 2026-12-22 | Not yet |
 | [Cursor](../../integrations/cursor/README.md) | `.agents/skills/`, `.cursor/skills/` | Yes | 2026-12-22 | Not yet |
