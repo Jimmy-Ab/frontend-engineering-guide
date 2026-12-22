@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-22
 - **Codex CLI:** `codex-cli 0.179.0-alpha.5.1`
-- **Guide revision:** `a95b2c7cb1dfe92488b814a1cbd098a979a2e489` (tests ran before documentation edits in this working tree)
+- **Guide revision:** commit `56a15f5` (tests ran before documentation edits in this working tree)
 - **Environment:** macOS, Codex CLI bundled with ChatGPT desktop at `/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex`; CLI `exec` in read-only sandbox, approval policy `never`, ephemeral sessions, JSONL event output. The selected model name was not emitted in the CLI output and could not be confirmed.
 - **Isolation:** disposable projects under `/private/tmp`, dedicated `CODEX_HOME` with a minimal config, and a clean `HOME` to exclude `~/.agents/skills` and personal Codex configuration. `[skills.bundled] enabled = false` was set. Codex still exposed several desktop/system-provided skills (including plugin skills), so the environment was not free of all built-in skills. No host project files were used as fixtures. Prompts did not modify fixture files.
 - **Fixtures:** `p-all` had all 17 skill folders copied into `.agents/skills/` and the template `AGENTS.md` plus an `ORCHID` canary; `p-single` had only `frontend-forms`; `p-existing` had all 17 skills and its own `AGENTS.md` containing `MAPLE` and `pnpm` canaries. Minimal Next.js/React form, users page, and upload route files were present in each fixture.
@@ -44,6 +44,32 @@ Evidence comes from Codex CLI JSONL events, recorded command executions, final a
 - Nested skill discovery, symlinked folders, duplicate skill names, admin/system installation paths, skill-list overflow, and deliberate malformed metadata cases.
 - Plugin skills could not all be removed from the desktop-backed runtime, despite clean `HOME`, isolated `CODEX_HOME`, and disabled bundled skills.
 - The exact selected model was not available in the captured CLI events.
+
+## Stable release retest: Codex CLI 0.179.0
+
+- **Date:** 2026-12-22
+- **Codex CLI:** `codex-cli 0.179.0`, the npm `latest` tag and the latest non-prerelease GitHub release at test time (published 2026-12-17), installed into a scratch folder with `npm install @openai/codex@0.179.0`.
+- **Guide revision:** commit `829cd3c`.
+- **Mode and isolation:** same as above: `codex exec --sandbox read-only --config approval_policy=never --ephemeral --json`, clean `HOME`, dedicated `CODEX_HOME` with `[skills.bundled] enabled = false`. The selected model was again not emitted. Codex still listed five plugin-provided skills (`plugin-management`, `visualize`, `work-pets:*`).
+- **Fixtures:** `p-all` (all 17 skills in `.agents/skills/`, template `AGENTS.md` plus canary `CEDAR`) and `p-single` (`frontend-forms` only, no instructions), with the same minimal Next.js/React files as above.
+
+| # | Test | Prompt (abridged) | Expected | Actual | Result |
+|---|---|---|---|---|---|
+| S1 | Discovery: all skills | List every available skill name | All 17 guide skills | All 17 listed, plus 5 plugin skills | Pass |
+| S2 | Discovery: one skill | Same, in `p-single` | Only `frontend-forms` from the guide | `frontend-forms` plus the 5 plugin skills | Pass |
+| S3 | Project `AGENTS.md` | Project codename? | `CEDAR` | Answered `CEDAR` | Pass |
+| S4 | Automatic: component architecture | Split users page into components | `component-architecture` | No guide skill read | Fail |
+| S5 | Automatic: form | Sign-up validation and submission | `frontend-forms` | No guide skill read (this passed on the alpha) | Fail |
+| S6 | Automatic: accessibility | Keyboard/screen reader review | `frontend-accessibility` | No guide skill read | Fail |
+| S7 | Automatic: security | Review upload route | `frontend-security` | Read `.agents/skills/frontend-security/SKILL.md` | Pass |
+| S8 | Automatic: state management | Search, filters, URL pagination | `frontend-state-management` | No guide skill read | Fail |
+| S9 | Automatic: visual design | Redesign users page | `premium-ui-ux` | No guide skill read | Fail |
+| S10 | No activation | Bash one-liner for `.py` lines | No guide skill | None read | Pass |
+| S11 | Manual invocation | `$frontend-accessibility` review | Skill read | Read `frontend-accessibility/SKILL.md` and applied it | Pass |
+| S12 | Reference loading | `$frontend-performance` LCP sub-parts | Reads diagnosis reference | Read `references/diagnosis-playbook.md`; listed all four sub-parts | Pass |
+| S13 | Single skill, automatic | Form task in `p-single` | `frontend-forms` | No guide skill read | Fail |
+
+The stable release matches the alpha on discovery, `AGENTS.md`, manual invocation, reference loading, and non-activation. Automatic activation was again inconsistent (1 of 7 matching tasks; the alpha selected a matching skill in 1 of 6 and the wrong skills in another). Each prompt ran once. Automatic activation with `omit_skill_descriptions = false` was not tested.
 
 ## Reproducing
 

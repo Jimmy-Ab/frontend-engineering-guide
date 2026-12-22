@@ -37,7 +37,7 @@ Instructions:
 2. If the project has **no** `CLAUDE.md`, nothing else is needed: Claude Code reads `AGENTS.md` directly.
 3. If the project **already has** a `CLAUDE.md`, add `@AGENTS.md` on its own line at the top and keep your existing content below it (see [`CLAUDE.md`](CLAUDE.md)). Without the import, Claude Code ignores `AGENTS.md`.
 
-If you also use Codex, Cursor, or Antigravity, they read `.agents/skills/`. Keep one copy there and either copy it to `.claude/skills/` or symlink it, and confirm that your setup follows the symlink.
+If you also use Codex or Antigravity, they read `.agents/skills/`. Keep one copy there and either copy it to `.claude/skills/` or symlink it, and confirm that your setup follows the symlink.
 
 ## Activation
 

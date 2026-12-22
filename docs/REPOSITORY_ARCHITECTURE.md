@@ -57,7 +57,8 @@ frontend-engineering-guide/
 │   ├── agent-integrations/  contributing/
 ├── skills/                       # 17 self-contained skills
 ├── integrations/
-│   ├── claude-code/  codex/  antigravity/  cursor/
+│   ├── claude-code/  codex/  antigravity/
+│   ├── cursor/                   # deferred: unverified notes, not supported
 ├── templates/
 │   ├── agent-instructions/  design-tokens/  project-setup/
 ├── scripts/

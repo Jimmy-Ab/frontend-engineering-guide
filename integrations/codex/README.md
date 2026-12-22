@@ -1,6 +1,6 @@
 # Codex Integration
 
-**Status:** tested with Codex CLI 0.179.0-alpha.5.1 on 2026-12-22. All 17 skills were discoverable in a disposable project; explicit skill invocation and reference loading worked. Automatic activation was inconsistent across representative frontend tasks. See the [test record](../../docs/agent-integrations/codex-test-report.md) and [compatibility table](../../docs/agent-integrations/overview.md).
+**Status:** partially tested with Codex CLI 0.179.0 (stable) and 0.179.0-alpha.5.1 on 2026-12-22. On both versions all 17 skills were discoverable in a disposable project, and explicit `$skill-name` invocation and reference loading worked. Automatic activation was inconsistent across representative frontend tasks. See the [test record](../../docs/agent-integrations/codex-test-report.md) and [compatibility table](../../docs/agent-integrations/overview.md).
 
 ## Where Codex looks
 
@@ -30,7 +30,7 @@ Then merge [`templates/agent-instructions/AGENTS.md`](../../templates/agent-inst
 ## Activation
 
 - **Manual:** run `/skills` or type `$<skill-name>` (for example `$frontend-forms`).
-- **Automatic:** Codex may select a skill when a task matches its name. Since Codex CLI 0.176.0, the initial list omits descriptions by default, which makes matching less reliable. In our CLI test, the form skill activated for a form task, while architecture, accessibility, security, state-management, and visual-design tasks did not select their expected skills. The state task selected `nextjs-development` and `feature-completeness` instead. Invoke the desired skill explicitly when the task needs a particular standard. To include descriptions in the initial list, set `omit_skill_descriptions = false` under `[features]` in `$CODEX_HOME/config.toml` (or `~/.codex/config.toml` with the default home), then restart Codex.
+- **Automatic:** Codex may select a skill when a task matches its name. Since Codex CLI 0.176.0, the initial list omits descriptions by default, which makes matching less reliable. In our CLI tests, only one matching task per version selected its expected skill (the form task on the alpha, the security task on 0.179.0); architecture, accessibility, state-management, and visual-design tasks did not. Invoke the desired skill explicitly when the task needs a particular standard. To include descriptions in the initial list, set `omit_skill_descriptions = false` under `[features]` in `$CODEX_HOME/config.toml` (or `~/.codex/config.toml` with the default home), then restart Codex.
 
 ## Verify
 

@@ -23,3 +23,5 @@ This project follows the Frontend Engineering Guide skills installed in the agen
 - Framework work: `nextjs-development`, `react-development`, `vue-development`, `nuxt-development`, `angular-development`, `svelte-development`.
 
 Load only the skills relevant to the task.
+
+Where a project-specific instruction conflicts with this section or a skill, the project-specific instruction wins.

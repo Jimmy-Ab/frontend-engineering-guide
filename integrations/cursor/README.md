@@ -1,6 +1,6 @@
-# Cursor Integration
+# Cursor Integration (deferred)
 
-**Status:** paths verified against the official documentation on 2026-12-22. Skill discovery and activation have not yet been tested by the maintainers; see [the compatibility table](../../docs/agent-integrations/overview.md).
+**Status:** deferred. Cursor is **not tested or supported** in this release. These notes record discovery paths read from documentation on 2026-12-22 for future work; they have not been confirmed in Cursor itself. A test attempt with Cursor CLI 2026.12.15 could not run because the account's plan limit was reached. See [the integration overview](../../docs/agent-integrations/overview.md) for supported agents.
 
 As of this review, `cursor.com/docs` redirects to documentation published under the "Grok Build" name at `docs.grok.com`. The paths below come from that documentation. Re-check them before relying on them.
 

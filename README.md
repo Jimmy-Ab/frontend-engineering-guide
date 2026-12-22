@@ -16,7 +16,7 @@ It is not a UI template, a mandatory technology stack, or a collection of arbitr
 ## Quick start
 
 ```bash
-git clone --depth 1 <repository-url> /tmp/frontend-engineering-guide
+git clone --depth 1 https://github.com/Jimmy-Ab/frontend-engineering-guide.git /tmp/frontend-engineering-guide
 mkdir -p .agents/skills   # use .claude/skills for Claude Code
 cp -R /tmp/frontend-engineering-guide/skills/{frontend-engineering,feature-completeness} .agents/skills/
 ```
@@ -33,18 +33,17 @@ Then merge [`templates/agent-instructions/AGENTS.md`](templates/agent-instructio
 | Specialist | `frontend-forms`, `frontend-accessibility`, `frontend-security`, `frontend-performance`, `frontend-testing` |
 | Frameworks | `nextjs-development`, `react-development`, `vue-development`, `nuxt-development`, `angular-development`, `svelte-development` |
 
-Descriptions are in the [skill catalog](docs/SKILL_CATALOG.md). Agents activate skills automatically from their descriptions, or manually by name (for example `/frontend-forms`).
+Descriptions are in the [skill catalog](docs/SKILL_CATALOG.md). Agents can activate skills automatically from their descriptions, or manually by name (`/frontend-forms` in Claude Code and Antigravity, `$frontend-forms` in Codex). How reliably they activate automatically differs by agent; see [Agent support](#agent-support).
 
 ## Agent support
 
 | Agent | Skills directory | Status |
 |---|---|---|
 | Claude Code | `.claude/skills/` | Tested with 2.1.339 (headless); see [test record](docs/agent-integrations/claude-code-test-report.md) |
-| Codex | `.agents/skills/` | Tested with 0.179.0-alpha.5.1; see [test record](docs/agent-integrations/codex-test-report.md). Automatic activation was inconsistent. |
+| Codex | `.agents/skills/` | Partially tested with 0.179.0 and 0.179.0-alpha.5.1; see [test record](docs/agent-integrations/codex-test-report.md). Automatic activation was inconsistent; invoke skills with `$skill-name`. |
 | Antigravity | `.agents/skills/` | Tested with `agy` 1.6.2 (headless); see [test record](docs/agent-integrations/antigravity-test-report.md) |
-| Cursor | `.agents/skills/`, `.cursor/skills/` | Paths verified against docs; not yet tested |
 
-See the [integration overview](docs/agent-integrations/overview.md) for details and known limitations.
+Cursor is not tested or supported in this release. See the [integration overview](docs/agent-integrations/overview.md) for details and known limitations.
 
 ## Core principles
 

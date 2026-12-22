@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-22
 - **Claude Code:** 2.1.339, model `claude-opus-5-5`
-- **Guide revision:** commit `1305f5b`, cloned locally
+- **Guide revision:** commit `c928964`, cloned locally
 - **Mode:** headless `claude -p` with `--setting-sources project,local --strict-mcp-config --permission-mode plan --output-format stream-json --verbose --debug-file <log>`. User-level skills, plugins, hooks, and MCP servers were excluded so only the guide's skills and Claude Code's built-in skills were present. Plan mode prevented edits; fixture repositories were committed before testing and had no changes afterwards.
 
 ## Fixtures
