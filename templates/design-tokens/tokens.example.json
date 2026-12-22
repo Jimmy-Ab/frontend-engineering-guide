@@ -1,0 +1,87 @@
+{
+  "$description": "Example tokens using DTCG-style $value/$type keys with plain string dimensions; convert to the exact format your token tool expects. Replace values with your own and keep the roles. Text and status colors meet 4.5:1 on the background.",
+  "color": {
+    "$type": "color",
+    "neutral": {
+      "0": { "$value": "#ffffff" },
+      "50": { "$value": "#f7f7f8" },
+      "200": { "$value": "#e3e3e8" },
+      "500": { "$value": "#6b6b76" },
+      "700": { "$value": "#3f3f46" },
+      "900": { "$value": "#18181b" }
+    },
+    "brand": {
+      "600": { "$value": "#2f5bd3" },
+      "700": { "$value": "#2449ad" }
+    },
+    "background": { "$value": "{color.neutral.0}" },
+    "surface": { "$value": "{color.neutral.50}" },
+    "text": { "$value": "{color.neutral.900}" },
+    "text-muted": { "$value": "{color.neutral.700}", "$description": "Must still meet 4.5:1 on background" },
+    "border": { "$value": "{color.neutral.200}" },
+    "accent": { "$value": "{color.brand.600}" },
+    "accent-hover": { "$value": "{color.brand.700}" },
+    "danger": { "$value": "#c62828" },
+    "success": { "$value": "#2e7d32" },
+    "warning": { "$value": "#a15c00" },
+    "focus-ring": { "$value": "{color.brand.600}" }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": ["Inter", "system-ui", "sans-serif"] },
+      "mono": { "$value": ["ui-monospace", "SFMono-Regular", "monospace"] }
+    },
+    "size": {
+      "$type": "dimension",
+      "xs": { "$value": "0.75rem" },
+      "sm": { "$value": "0.875rem" },
+      "md": { "$value": "1rem" },
+      "lg": { "$value": "1.125rem" },
+      "xl": { "$value": "1.25rem" },
+      "2xl": { "$value": "1.5rem" },
+      "3xl": { "$value": "1.875rem" },
+      "4xl": { "$value": "2.25rem" }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "semibold": { "$value": 600 }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "1": { "$value": "0.25rem" },
+    "2": { "$value": "0.5rem" },
+    "3": { "$value": "0.75rem" },
+    "4": { "$value": "1rem" },
+    "6": { "$value": "1.5rem" },
+    "8": { "$value": "2rem" },
+    "12": { "$value": "3rem" },
+    "16": { "$value": "4rem" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": { "$value": "0.25rem" },
+    "md": { "$value": "0.5rem" },
+    "lg": { "$value": "0.75rem" },
+    "full": { "$value": "9999px" }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "raised": { "$value": { "color": "#0000001a", "offsetX": "0px", "offsetY": "1px", "blur": "3px", "spread": "0px" } },
+    "overlay": { "$value": { "color": "#00000026", "offsetX": "0px", "offsetY": "8px", "blur": "24px", "spread": "0px" } }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": "120ms" },
+    "normal": { "$value": "200ms" },
+    "slow": { "$value": "320ms" }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "out": { "$value": [0.2, 0, 0, 1] },
+    "in": { "$value": [0.4, 0, 1, 1] }
+  }
+}

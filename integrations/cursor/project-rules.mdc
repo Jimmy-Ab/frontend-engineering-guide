@@ -1,0 +1,13 @@
+---
+description: Frontend Engineering Guide standards for frontend implementation and review
+alwaysApply: true
+---
+
+Use this rule only if the project does not already load the same standards from AGENTS.md.
+
+- Inspect the project's conventions, dependencies, and framework version before changing architecture.
+- Implement complete behavior: loading, empty, error, success, disabled, permission, and recovery states where they can occur.
+- Keep accessibility, security, responsive behavior, and performance in the implementation.
+- Never invent APIs, data, permissions, or successful outcomes.
+- Load the matching Frontend Engineering Guide skill for focused work (for example frontend-forms, frontend-accessibility, nextjs-development).
+- Verify with the project's checks and the running app, and report what was and was not verified.
