@@ -10,7 +10,7 @@ The canonical skills live in [`skills/`](../../skills). Integrations explain whe
 |---|---|---|---|---|
 | [Claude Code](../../integrations/claude-code/README.md) | `.claude/skills/` | Only without a `CLAUDE.md`, or via `@AGENTS.md` import | 2026-12-22 | Yes: 2.1.339, headless mode ([record](claude-code-test-report.md)) |
 | [Codex](../../integrations/codex/README.md) | `.agents/skills/` | Yes | 2026-12-22 | Partial: 0.179.0-alpha.5.1; discovery/manual/reference passed, automatic activation inconsistent ([record](codex-test-report.md)) |
-| [Antigravity](../../integrations/antigravity/README.md) | `.agents/skills/` | Yes | 2026-12-22 | Not yet |
+| [Antigravity](../../integrations/antigravity/README.md) | `.agents/skills/` | Yes | 2026-12-22 | Yes: `agy` 1.6.2, headless mode ([record](antigravity-test-report.md)) |
 | [Cursor](../../integrations/cursor/README.md) | `.agents/skills/`, `.cursor/skills/` | Yes | 2026-12-22 | Not yet |
 
 Other agents that implement the [Agent Skills specification](https://agentskills.io/specification) may work with the same folders; check their documentation.
