@@ -40,7 +40,7 @@ Descriptions are in the [skill catalog](docs/SKILL_CATALOG.md). Agents activate 
 | Agent | Skills directory | Status |
 |---|---|---|
 | Claude Code | `.claude/skills/` | Tested with 2.1.339 (headless); see [test record](docs/agent-integrations/claude-code-test-report.md) |
-| Codex | `.agents/skills/` | Paths verified against docs; not yet tested |
+| Codex | `.agents/skills/` | Tested with 0.179.0-alpha.5.1; see [test record](docs/agent-integrations/codex-test-report.md). Automatic activation was inconsistent. |
 | Antigravity | `.agents/skills/` | Paths verified against docs; not yet tested |
 | Cursor | `.agents/skills/`, `.cursor/skills/` | Paths verified against docs; not yet tested |
 
