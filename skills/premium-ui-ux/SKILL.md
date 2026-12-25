@@ -30,7 +30,7 @@ Premium means calm, clear, consistent, and specific to the product. It is achiev
 5. **Set typographic hierarchy** with size, weight, and color from the scale, typically three or four levels per screen.
 6. **Apply color by role,** not by decoration: neutrals carry most of the UI; one accent signals primary action and selection; semantic colors signal status.
 7. **Design every state** at realistic content lengths: empty, loading, error, long text, many items, no permissions.
-8. **Add motion and micro-interactions last,** only where they explain a change or confirm an action.
+8. **Add motion and micro-interactions last,** only where they explain a change or confirm an action. For specific patterns (toasts, menus, skeletons, success states, hover effects), use the timing, accessibility, and performance specs in [motion patterns](references/motion-patterns.md).
 9. **Adapt responsively** by priority: what does the narrow layout keep, collapse, or move?
 10. **Hand off to `visual-quality-review`** to inspect the result in the running app.
 
@@ -63,10 +63,11 @@ Watch for these in generated or rushed UI and remove them unless the product has
 - All spacing, type sizes, radii, and colors come from the token scale (or the change adds a justified token).
 - Color is used by role; text and UI contrast meet the accessibility thresholds.
 - Realistic content and the important states have been designed, not only the ideal state.
-- Motion is purposeful, fast, and disabled or reduced under `prefers-reduced-motion`.
+- Motion is purposeful, fast, uses consistent timing tokens, works with keyboard and touch, and is disabled or reduced under `prefers-reduced-motion`.
 - The narrow layout preserves task priority.
 
 ## References
 
 - [Design foundations](references/design-foundations.md): type, spacing, color, surfaces, motion, and micro-interaction specifics.
+- [Motion patterns](references/motion-patterns.md): 20 interaction patterns (tilt, toasts, skeletons, success check, menu morph, and more) with when to use or avoid them, timing, accessibility, reduced motion, and performance.
 - [Quality checklist](references/quality-checklist.md)

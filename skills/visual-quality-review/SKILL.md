@@ -25,7 +25,7 @@ A UI is reviewed in the running application, in every state that matters, at the
 2. **Build the review matrix:** the changed screens × relevant states × viewports. See the [quality checklist](references/quality-checklist.md) for the default matrix.
 3. **Force each state.** Use real conditions where possible (empty account, invalid input, network throttling or offline, a server error via mock or DevTools request blocking, a user without permission, very long content).
 4. **Capture evidence.** Take screenshots per state and viewport (manually or with a browser automation tool such as Playwright).
-5. **Inspect systematically** using the checklist: layout, typography, spacing, color and contrast, states, interaction, responsive behavior, accessibility basics.
+5. **Inspect systematically** using the checklist: layout, typography, spacing, color and contrast, states, interaction, motion, responsive behavior, accessibility basics.
 6. **Record defects** using the [review report template](references/review-report.md): location, state, viewport, what is wrong, why it matters, and a specific fix. Rank by severity.
 7. **Fix or hand back.** Fix defects within scope, then re-check the affected cells of the matrix.
 8. **Report coverage honestly:** list the states and viewports inspected and those that were not.
@@ -35,8 +35,8 @@ A UI is reviewed in the running application, in every state that matters, at the
 | Severity | Meaning | Examples |
 |---|---|---|
 | Blocker | Users cannot complete the task or are misled | Button hidden off-screen on mobile; success shown when save failed; keyboard trap |
-| Major | Task possible but clearly degraded or inaccessible | Text overlaps at 200% zoom; focus not visible; contrast failure on body text; layout shift on load |
-| Minor | Polish issue noticeable to attentive users | Inconsistent spacing; misaligned icons; mixed radii; truncation without tooltip |
+| Major | Task possible but clearly degraded or inaccessible | Text overlaps at 200% zoom; focus not visible; contrast failure on body text; layout shift on load; feedback shown only through motion that reduced-motion removes |
+| Minor | Polish issue noticeable to attentive users | Inconsistent spacing; misaligned icons; mixed radii; truncation without tooltip; inconsistent animation timing |
 | Nit | Preference or very small inconsistency | One-pixel misalignment in a rarely seen state |
 
 ## Rules

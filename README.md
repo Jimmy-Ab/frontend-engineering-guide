@@ -15,13 +15,142 @@ It is not a UI template, a mandatory technology stack, or a collection of arbitr
 
 ## Quick start
 
-```bash
-git clone --depth 1 https://github.com/Jimmy-Ab/frontend-engineering-guide.git /tmp/frontend-engineering-guide
-mkdir -p .agents/skills   # use .claude/skills for Claude Code
-cp -R /tmp/frontend-engineering-guide/skills/{frontend-engineering,feature-completeness} .agents/skills/
+From your project root, in a POSIX shell (bash, zsh, or sh on macOS or Linux). Use `SKILLS_DIR=.claude/skills` for Claude Code.
+
+```sh
+GUIDE_VERSION=v1.1.0
+GUIDE_DIR="$HOME/.local/share/frontend-engineering-guide"
+SKILLS_DIR=.agents/skills
 ```
 
-Then merge [`templates/agent-instructions/AGENTS.md`](templates/agent-instructions/AGENTS.md) into your project's `AGENTS.md`. Full instructions: [Quick start](docs/getting-started/quick-start.md).
+```sh
+if [ -d "${GUIDE_DIR:?Set GUIDE_DIR first}/.git" ]; then
+  git -C "$GUIDE_DIR" fetch --quiet --tags origin
+else
+  git clone --quiet https://github.com/Jimmy-Ab/frontend-engineering-guide.git "$GUIDE_DIR"
+fi
+git -C "$GUIDE_DIR" -c advice.detachedHead=false checkout --quiet "${GUIDE_VERSION:?Set GUIDE_VERSION first}"
+```
+
+```sh
+mkdir -p "${SKILLS_DIR:?Set SKILLS_DIR first}"
+for skill in frontend-engineering feature-completeness frontend-accessibility; do
+  if [ ! -d "${GUIDE_DIR:?Set GUIDE_DIR first}/skills/$skill" ]; then echo "Unknown skill: $skill"; continue; fi
+  rm -rf "${SKILLS_DIR:?Set SKILLS_DIR first}/$skill"
+  cp -R "$GUIDE_DIR/skills/$skill" "$SKILLS_DIR/"
+done
+```
+
+Then add the shared instructions to `AGENTS.md`. The [quick start](docs/getting-started/quick-start.md) has every step:
+
+- [Install all skills](docs/getting-started/quick-start.md#install-all-skills) and [verify the installation](docs/getting-started/quick-start.md#verify-the-installation)
+- [Add the shared instructions to AGENTS.md](docs/getting-started/quick-start.md#add-the-shared-instructions-to-agentsmd)
+- [Update](docs/getting-started/quick-start.md#6-update) to a new release
+- [Remove](docs/getting-started/quick-start.md#7-remove) one skill or the whole guide
+
+## Install with the skills CLI
+
+The third-party [`skills` CLI](https://github.com/vercel-labs/skills) installs straight from this repository in one command. Each set below contains the 11 universal skills (workflow, design, architecture, forms, state, accessibility, security, performance, testing) plus the framework skills listed. Run it from your project root.
+
+By default the commands install for **Claude Code** into the **current project** (`.claude/skills/`). Change the flags to install elsewhere:
+
+| Install for | Replace `--agent claude-code --project` with | Skills go to |
+|---|---|---|
+| Claude Code, this project | (default) | `.claude/skills/` |
+| Claude Code, all your projects | `--agent claude-code -g` | `~/.claude/skills/` |
+| Codex, this project | `--agent codex --project` | `.agents/skills/` |
+| Codex, all your projects | `--agent codex -g` | `~/.agents/skills/` |
+| Claude Code and Codex, all your projects | `--agent claude-code --agent codex -g` | both folders above |
+
+**Next.js** (framework skills: nextjs-development, react-development)
+
+```sh
+npx skills add Jimmy-Ab/frontend-engineering-guide --agent claude-code --project --copy -y --no-telemetry --skill '*' \
+  --exclude vue-development \
+  --exclude nuxt-development \
+  --exclude angular-development \
+  --exclude svelte-development
+```
+
+**React (without Next.js)** (framework skills: react-development)
+
+```sh
+npx skills add Jimmy-Ab/frontend-engineering-guide --agent claude-code --project --copy -y --no-telemetry --skill '*' \
+  --exclude nextjs-development \
+  --exclude vue-development \
+  --exclude nuxt-development \
+  --exclude angular-development \
+  --exclude svelte-development
+```
+
+**Vue** (framework skills: vue-development)
+
+```sh
+npx skills add Jimmy-Ab/frontend-engineering-guide --agent claude-code --project --copy -y --no-telemetry --skill '*' \
+  --exclude nextjs-development \
+  --exclude react-development \
+  --exclude nuxt-development \
+  --exclude angular-development \
+  --exclude svelte-development
+```
+
+**Nuxt** (framework skills: vue-development, nuxt-development)
+
+```sh
+npx skills add Jimmy-Ab/frontend-engineering-guide --agent claude-code --project --copy -y --no-telemetry --skill '*' \
+  --exclude nextjs-development \
+  --exclude react-development \
+  --exclude angular-development \
+  --exclude svelte-development
+```
+
+**Angular** (framework skills: angular-development)
+
+```sh
+npx skills add Jimmy-Ab/frontend-engineering-guide --agent claude-code --project --copy -y --no-telemetry --skill '*' \
+  --exclude nextjs-development \
+  --exclude react-development \
+  --exclude vue-development \
+  --exclude nuxt-development \
+  --exclude svelte-development
+```
+
+**Svelte / SvelteKit** (framework skills: svelte-development)
+
+```sh
+npx skills add Jimmy-Ab/frontend-engineering-guide --agent claude-code --project --copy -y --no-telemetry --skill '*' \
+  --exclude nextjs-development \
+  --exclude react-development \
+  --exclude vue-development \
+  --exclude nuxt-development \
+  --exclude angular-development
+```
+
+**Universal only (no framework skill)** (framework skills: none)
+
+```sh
+npx skills add Jimmy-Ab/frontend-engineering-guide --agent claude-code --project --copy -y --no-telemetry --skill '*' \
+  --exclude nextjs-development \
+  --exclude react-development \
+  --exclude vue-development \
+  --exclude nuxt-development \
+  --exclude angular-development \
+  --exclude svelte-development
+```
+
+**All 17 skills** (framework skills: all six)
+
+```sh
+npx skills add Jimmy-Ab/frontend-engineering-guide --agent claude-code --project --copy -y --no-telemetry --skill '*'
+```
+
+Notes:
+
+- `--copy` writes real files (not symlinks) so you can commit them; also commit the `skills-lock.json` the CLI creates. `--no-telemetry` turns off the CLI's usage reporting.
+- The CLI installs from the default branch, not a release tag. For a pinned release, use the [quick start](docs/getting-started/quick-start.md) commands.
+- The CLI does not add the shared `AGENTS.md` section; use the quick start's [AGENTS.md command](docs/getting-started/quick-start.md#add-the-shared-instructions-to-agentsmd).
+- Remove one skill: `npx skills remove frontend-forms --agent claude-code -y`.
+- This CLI is not part of this project; review installed skills before use. Tested with `skills` 1.12.2 (project and global installs, `--exclude`, and removal).
 
 ## Skills
 

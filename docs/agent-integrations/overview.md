@@ -20,7 +20,7 @@ Other agents that implement the [Agent Skills specification](https://agentskills
 
 ```text
 your-project/
-├── AGENTS.md            # merge templates/agent-instructions/AGENTS.md into it
+├── AGENTS.md            # guide section between frontend-engineering-guide markers
 ├── CLAUDE.md            # only if you use Claude Code and already have one: add `@AGENTS.md`
 ├── .agents/skills/      # Codex, Antigravity
 │   ├── frontend-engineering/

@@ -53,6 +53,7 @@ Defaults for projects that lack their own system. When the project has tokens, u
 - **Properties:** animate `transform` and `opacity`; avoid animating layout properties.
 - **Interruptible:** a new interaction should not wait for an animation to finish.
 - **Reduced motion:** under `prefers-reduced-motion: reduce`, replace movement with fades or instant changes; never remove essential feedback.
+- **Patterns:** timing tokens and per-pattern specs for 20 common transitions are in [motion patterns](motion-patterns.md).
 
 ## Micro-interactions
 

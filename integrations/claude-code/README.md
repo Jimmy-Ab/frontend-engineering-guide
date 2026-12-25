@@ -17,23 +17,11 @@ Source: [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude Co
 
 ## Install
 
-From your project root, with this repository cloned at `<guide>`:
-
-```bash
-mkdir -p .claude/skills
-
-# all skills
-cp -R <guide>/skills/* .claude/skills/
-
-# or only the ones you need
-cp -R <guide>/skills/frontend-engineering <guide>/skills/feature-completeness .claude/skills/
-```
-
-Each skill is self-contained, so any subset works on its own.
+Follow the [quick start](../../docs/getting-started/quick-start.md#2-install-skills) with `SKILLS_DIR=.claude/skills`. It covers installing selected or all skills, verifying the installation, and adding the shared section to `AGENTS.md`, plus [updating](../../docs/getting-started/quick-start.md#6-update) and [removing](../../docs/getting-started/quick-start.md#7-remove). Each skill is self-contained, so any subset works on its own.
 
 Instructions:
 
-1. Merge [`templates/agent-instructions/AGENTS.md`](../../templates/agent-instructions/AGENTS.md) into your project's `AGENTS.md` (create it if missing).
+1. Add the guide section to your project's `AGENTS.md` with the quick start's [AGENTS.md command](../../docs/getting-started/quick-start.md#add-the-shared-instructions-to-agentsmd) (it creates the file if missing and never changes existing content).
 2. If the project has **no** `CLAUDE.md`, nothing else is needed: Claude Code reads `AGENTS.md` directly.
 3. If the project **already has** a `CLAUDE.md`, add `@AGENTS.md` on its own line at the top and keep your existing content below it (see [`CLAUDE.md`](CLAUDE.md)). Without the import, Claude Code ignores `AGENTS.md`.
 

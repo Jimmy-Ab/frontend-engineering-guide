@@ -30,4 +30,5 @@
 - [ ] Each animation explains a change or confirms an action.
 - [ ] Durations short (about 100–300 ms), easing appropriate, `transform`/`opacity` only.
 - [ ] Reduced-motion preference respected.
+- [ ] Patterns from [motion patterns](motion-patterns.md) follow their timing, input-parity, and reduced-motion specs.
 - [ ] Press, focus, pending, and success feedback present and consistent.

@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.0 - 2026-12-25
+
+Installation reliability fixes and new motion guidance.
+
+### Skills
+
+- `premium-ui-ux`: added a motion patterns reference covering 20 transitions (3D tilt, number pop in, text state swap, confetti burst, gooey plus reveal, icon swap, success check, avatar group hover, card stack hover, error state shake, input clear with dissolve, skeleton load and reveal, text reveal, shimmer text, organic shimmer, dropdown menu morph, toast open and close, like button, learn more hover, checkbox check), each with purpose, when to avoid, behavior, timing and easing, accessibility and reduced motion, and performance, plus shared timing tokens and a motion checklist.
+- `visual-quality-review`: added a motion section to the review checklist (purpose, consistent timing, immediate state changes, keyboard and touch parity, interruptibility, layout shift, reduced motion, flashing, CPU-throttled smoothness) and motion examples in the severity table.
+
+### Fixed
+
+- Update and removal commands no longer depend on a variable that may be unset. In a new terminal, the v1.0.0 command `rm -rf "$SKILLS_DIR/frontend-forms"` expanded to `rm -rf "/frontend-forms"`. Every command that deletes files now uses `${VAR:?}` and stops with a message if a setting is missing or empty.
+- Install commands no longer use brace expansion (`{a,b}`), which failed under `dash`, the default `/bin/sh` on Debian and Ubuntu. They now use POSIX loops.
+
+### Installation
+
+- The guide is kept in a persistent clone (`$HOME/.local/share/frontend-engineering-guide`) pinned to a release tag (`GUIDE_VERSION`) instead of a temporary `/tmp` clone of the default branch.
+- Install commands can be run repeatedly: each run replaces skill folders with clean copies.
+- Added commands to install selected or all skills, verify the installation (`N of 17 guide skills installed`), update installed guide skills without touching other skills, remove one skill, and remove the guide completely.
+- README shows the same commands as the quick start and links directly to installing, verifying, updating, and removing.
+- README adds copy-paste install commands for the third-party `skills` CLI, with one set per framework (Next.js, React, Vue, Nuxt, Angular, Svelte), universal-only, and all skills, plus flags for global and Codex installs.
+- Integration guides link to the quick start instead of keeping separate install commands.
+- The quick start states the covered platforms: macOS and Linux with bash, zsh, or POSIX `sh`. Windows is not covered.
+
+### AGENTS.md template
+
+- The guide's section is wrapped in `<!-- frontend-engineering-guide:start -->` and `<!-- frontend-engineering-guide:end -->` markers and uses second-level headings, so it fits into an existing `AGENTS.md`.
+- Removed the internal "merge this section" note that was copied into projects.
+- Added commands to add the section (never overwrites; re-running does nothing), update it in place, and remove only the section. Update and removal change nothing unless the file has exactly one start marker followed by one end marker.
+
 ## 1.0.0 - 2026-12-22
 
 ### Skills

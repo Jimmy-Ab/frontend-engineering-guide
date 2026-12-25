@@ -47,8 +47,21 @@ Additionally, on at least one viewport: dark theme (if supported), 200% browser 
 
 - [ ] Hover, press, focus, pending, and disabled states visible and consistent.
 - [ ] Focus visible on every interactive element and in a logical order.
-- [ ] Animations short, purposeful, and reduced under reduced-motion preference.
 - [ ] Touch targets at least 24×24 px (aim for 44×44 on touch-first screens).
+
+## Motion
+
+Check where the changed screens animate (menus, toasts, loading, feedback, hover effects):
+
+- [ ] Each animation explains a change or confirms an action; nothing loops or pulses without meaning.
+- [ ] The same kind of change uses the same duration and easing across screens.
+- [ ] The real state change is immediate: success appears only after it happened, and errors still show a message.
+- [ ] Effects triggered by hover also work with keyboard focus and by tap, or are purely decorative.
+- [ ] Animations can be interrupted: clicking again or pressing Escape mid-animation responds at once.
+- [ ] No layout shift when content or skeletons reveal.
+- [ ] With `prefers-reduced-motion: reduce` emulated, movement is removed or replaced and all feedback remains.
+- [ ] Nothing flashes more than three times per second.
+- [ ] Smooth at 4× CPU throttling in the Performance panel; no visibly dropped frames.
 
 ## Content
 
@@ -58,5 +71,6 @@ Additionally, on at least one viewport: dark theme (if supported), 200% browser 
 
 ## Tooling tips
 
+- Use the DevTools Animations panel to slow animations down and check timing and easing.
 - Use browser DevTools device emulation for viewports, rendering emulation for `prefers-color-scheme` and `prefers-reduced-motion`, and network throttling or request blocking for loading and error states.
 - Playwright can capture the matrix repeatably: set the viewport, emulate media, route requests to return errors, and save screenshots.

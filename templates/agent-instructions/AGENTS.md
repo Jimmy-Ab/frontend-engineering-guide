@@ -1,8 +1,9 @@
-# Frontend standards
+<!-- frontend-engineering-guide:start -->
+## Frontend standards
 
-This project follows the Frontend Engineering Guide skills installed in the agent skills directory (for example `.agents/skills/` or `.claude/skills/`). Merge this section into the project's existing `AGENTS.md`; do not replace existing instructions.
+This project follows the Frontend Engineering Guide skills installed in the agent skills directory (for example `.agents/skills/` or `.claude/skills/`).
 
-## Rules
+### Rules
 
 1. Inspect the project's instructions, dependencies, framework version, and conventions before changing anything.
 2. Identify the user goal, acceptance criteria, and what is out of scope.
@@ -13,7 +14,7 @@ This project follows the Frontend Engineering Guide skills installed in the agen
 7. Verify with the project's lint, typecheck, tests, and build, and inspect the running app for UI changes.
 8. Report what changed, what was verified, what was not, and remaining risks.
 
-## Skill selection
+### Skill selection
 
 - Broad or cross-cutting frontend work: `frontend-engineering`.
 - Features and user journeys: `feature-completeness`.
@@ -25,3 +26,4 @@ This project follows the Frontend Engineering Guide skills installed in the agen
 Load only the skills relevant to the task.
 
 Where a project-specific instruction conflicts with this section or a skill, the project-specific instruction wins.
+<!-- frontend-engineering-guide:end -->

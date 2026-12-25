@@ -14,18 +14,7 @@ Codex follows symlinked skill folders. It also loads admin skills from `/etc/cod
 
 ## Install
 
-From your project root, with this repository cloned at `<guide>`:
-
-```bash
-mkdir -p .agents/skills
-cp -R <guide>/skills/frontend-engineering <guide>/skills/feature-completeness .agents/skills/
-# add the other skills your project needs
-
-# Or install all 17 skills
-cp -R <guide>/skills/* .agents/skills/
-```
-
-Then merge [`templates/agent-instructions/AGENTS.md`](../../templates/agent-instructions/AGENTS.md) into your project's `AGENTS.md`.
+From your project root, follow the [quick start](../../docs/getting-started/quick-start.md#2-install-skills) with `SKILLS_DIR=.agents/skills` (the default there). It covers installing selected or all skills, verifying the installation, adding the shared section to `AGENTS.md`, [updating](../../docs/getting-started/quick-start.md#6-update), and [removing](../../docs/getting-started/quick-start.md#7-remove).
 
 ## Activation
 
