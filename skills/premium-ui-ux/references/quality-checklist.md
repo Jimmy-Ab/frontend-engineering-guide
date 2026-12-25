@@ -32,3 +32,4 @@
 - [ ] Reduced-motion preference respected.
 - [ ] Patterns from [motion patterns](motion-patterns.md) follow their timing, input-parity, and reduced-motion specs.
 - [ ] Press, focus, pending, and success feedback present and consistent.
+- [ ] Menus and popovers open from their trigger; groups of items stagger briefly on first appearance only.

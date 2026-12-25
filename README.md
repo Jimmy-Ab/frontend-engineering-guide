@@ -18,7 +18,7 @@ It is not a UI template, a mandatory technology stack, or a collection of arbitr
 From your project root, in a POSIX shell (bash, zsh, or sh on macOS or Linux). Use `SKILLS_DIR=.claude/skills` for Claude Code.
 
 ```sh
-GUIDE_VERSION=v1.1.0
+GUIDE_VERSION=v1.1.1
 GUIDE_DIR="$HOME/.local/share/frontend-engineering-guide"
 SKILLS_DIR=.agents/skills
 ```

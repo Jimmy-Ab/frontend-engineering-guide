@@ -17,7 +17,7 @@ Each skill is a self-contained folder that you copy into your agent's skills dir
 Set these in every new terminal before running the other commands. Use `SKILLS_DIR=.agents/skills` for Codex and Antigravity, or `SKILLS_DIR=.claude/skills` for Claude Code. Every command that deletes files stops with an error if a setting is missing, rather than acting on the wrong path.
 
 ```sh
-GUIDE_VERSION=v1.1.0
+GUIDE_VERSION=v1.1.1
 GUIDE_DIR="$HOME/.local/share/frontend-engineering-guide"
 SKILLS_DIR=.agents/skills
 ```

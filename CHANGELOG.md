@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 - 2026-12-25
+
+### Skills
+
+- `premium-ui-ux` design foundations: added general rules for staggering groups of items (20–50 ms per item, capped, first appearance only) and anchoring menus, popovers, and tooltips to their trigger; the press interaction now scales to about 0.96–0.98 and springs back; linear easing is limited to continuous loops. The `premium-ui-ux` and `visual-quality-review` checklists check these.
+
 ## 1.1.0 - 2026-12-25
 
 Installation reliability fixes and new motion guidance.

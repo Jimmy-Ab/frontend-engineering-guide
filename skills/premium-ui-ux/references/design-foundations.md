@@ -49,7 +49,9 @@ Defaults for projects that lack their own system. When the project has tokens, u
 
 - **Purpose:** show cause and effect, maintain spatial continuity (where something came from or went), and confirm actions. If it does none of these, remove it.
 - **Durations:** about 100–150 ms for small feedback (hover, press, toggle), 200–300 ms for component transitions (menus, dialogs), up to about 400 ms for large spatial movement. App UI should feel instant.
-- **Easing:** ease-out (fast start, gentle stop) for entering elements; ease-in for exiting; avoid linear for UI movement. Spring physics suits draggable and gesture-driven UI.
+- **Easing:** ease-out (fast start, gentle stop) for entering elements; ease-in for exiting; avoid linear for UI movement. Spring physics suits draggable and gesture-driven UI. Linear suits only continuous loops such as spinners, progress, and shimmer.
+- **Origin:** elements that open from a control (menus, popovers, tooltips, select lists) grow from that control: set `transform-origin` to the edge nearest the trigger and position the panel against it, so it is clear what opened them.
+- **Stagger:** when several items appear together (a list, a grid, a menu's options), offset them by about 20–50 ms each instead of showing everything at once. Cap the total (animate roughly the first 6–10 items; the rest appear with the last one) so the whole group lands within about 400 ms. Stagger only on first appearance, not on every filter, sort, or re-render, and never delay interaction with items that are already visible. Under reduced motion, show the group together.
 - **Properties:** animate `transform` and `opacity`; avoid animating layout properties.
 - **Interruptible:** a new interaction should not wait for an animation to finish.
 - **Reduced motion:** under `prefers-reduced-motion: reduce`, replace movement with fades or instant changes; never remove essential feedback.
@@ -60,7 +62,7 @@ Defaults for projects that lack their own system. When the project has tokens, u
 | Interaction | Feedback |
 |---|---|
 | Hover (pointer devices) | Subtle background or color change within about 100 ms; never the only affordance |
-| Press | Immediate visual response (slight darken or scale ~0.98) |
+| Press | Immediate response on pointer down or key press: scale to about 0.96–0.98 (about 0.99 for large surfaces such as cards) and/or darken slightly, then spring back on release over about 150–200 ms with ease-out or a slight overshoot. Same feedback for Space/Enter as for click or tap; under reduced motion, darken only |
 | Focus | Clear focus ring from `:focus-visible`, consistent across components |
 | Toggle / checkbox | Instant state change; optimistic if safe |
 | Async action | Button shows pending state inline; success confirmed in place or with a status message |

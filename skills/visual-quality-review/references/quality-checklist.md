@@ -54,7 +54,8 @@ Additionally, on at least one viewport: dark theme (if supported), 200% browser 
 Check where the changed screens animate (menus, toasts, loading, feedback, hover effects):
 
 - [ ] Each animation explains a change or confirms an action; nothing loops or pulses without meaning.
-- [ ] The same kind of change uses the same duration and easing across screens.
+- [ ] The same kind of change uses the same duration and easing across screens; no linear easing except continuous loops.
+- [ ] Buttons respond to press immediately; menus and popovers open from the control that triggered them.
 - [ ] The real state change is immediate: success appears only after it happened, and errors still show a message.
 - [ ] Effects triggered by hover also work with keyboard focus and by tap, or are purely decorative.
 - [ ] Animations can be interrupted: clicking again or pressing Escape mid-animation responds at once.
